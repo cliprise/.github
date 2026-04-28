@@ -1,233 +1,54 @@
-# Cliprise – Multi-Model AI Image & Video Generation Infrastructure
+# Cliprise AI Creative Resources
 
-Cliprise is a unified multi-model AI generation platform focused on scalable video and image workflows.
+Cliprise is a multi-model AI creative platform for image generation, video generation, editing, upscaling, product visuals, ads, and creator workflows.
 
-This repository documents infrastructure design principles, routing systems, workflow logic, and regeneration cost modeling used when working across multiple generative AI engines within a structured creative pipeline.
+## Primary links
 
-Official platform: [https://www.cliprise.app](https://www.cliprise.app)
+- [Website](https://www.cliprise.app/)
+- [AI Video Generator](https://www.cliprise.app/features/ai-video-generator)
+- [AI Image Generator](https://www.cliprise.app/features/ai-image-generator)
+- [Models](https://www.cliprise.app/models)
+- [Learn](https://www.cliprise.app/learn)
+- [Pricing](https://www.cliprise.app/pricing)
+- [Google Play](https://play.google.com/store/apps/details?id=app.cliprise)
+- [App Store](https://apps.apple.com/us/app/cliprise-ai-image-video/id6753740657)
 
----
+## Featured GitHub resources
 
-## 1. Why Multi-Model Infrastructure Exists
+### Start here
 
-Modern AI generation models specialize.
+- [Best AI video generator resources](https://github.com/cliprise/best-ai-video-generator-resources)
+- [Best AI image generator resources](https://github.com/cliprise/best-ai-image-generator-resources)
 
-Some are optimized for:
+### Video workflows
 
-* cinematic video realism
-* character consistency
-* fast iteration
-* draft ideation
-* style transfer
-* photorealistic image rendering
+- [Awesome image-to-video prompts](https://github.com/cliprise/awesome-image-to-video-prompts)
+- [Awesome AI video ads prompts](https://github.com/cliprise/awesome-ai-video-ads-prompts)
+- [Awesome AI product video prompts](https://github.com/cliprise/awesome-ai-product-video-prompts)
 
-Model specialization increases creative capability, but creates system fragmentation.
+### Image workflows
 
-A categorized overview of AI generation models across tiers can be found here:
-[https://www.cliprise.app/models](https://www.cliprise.app/models)
+- [Awesome AI product photography prompts](https://github.com/cliprise/awesome-ai-product-photography-prompts)
+- [Awesome Nano Banana Pro prompts](https://github.com/cliprise/awesome-nano-banana-pro-prompts)
 
-Infrastructure becomes necessary when:
+### Social and creator workflows
 
-* output volatility increases
-* regeneration attempts multiply
-* pricing models shift
-* creators must switch engines mid-workflow
+- [Awesome AI TikTok video prompts](https://github.com/cliprise/awesome-ai-tiktok-video-prompts)
+- [Awesome AI YouTube Shorts prompts](https://github.com/cliprise/awesome-ai-youtube-shorts-prompts)
+- [Awesome AI UGC video prompts](https://github.com/cliprise/awesome-ai-ugc-video-prompts)
 
-Single-tool systems struggle under these constraints.
+## Learning paths
 
----
+- **AI video creation:** start with the [AI video generation guide](https://www.cliprise.app/learn/guides/getting-started/ai-video-generation-complete-guide-2026), then [image-to-video workflow](https://www.cliprise.app/learn/guides/getting-started/image-to-video-workflow-complete-cliprise-guide).
+- **AI image creation:** start with the [AI image generation guide](https://www.cliprise.app/learn/guides/getting-started/ai-image-generation-complete-guide-2026), then [prompt engineering](https://www.cliprise.app/learn/guides/best-practices/ai-prompt-engineering-complete-guide-2026).
+- **Product and e-commerce:** use [product photography](https://www.cliprise.app/learn/workflows/ecommerce/ai-product-photography-complete-guide) and [product photos](https://www.cliprise.app/learn/guides/getting-started/ai-product-photos-ecommerce-complete-guide).
+- **Social and creator:** use [TikTok video workflow](https://www.cliprise.app/learn/workflows/marketing/ai-video-for-tiktok-complete-guide) and [YouTube creator workflow](https://www.cliprise.app/learn/workflows/marketing/ai-video-generation-youtube-complete-creator-workflow-2026).
 
-## 2. Core Architecture Layers
+## Cliprise around the web
 
-Multi-model infrastructure requires layered design.
+- [YouTube](https://www.youtube.com/@clipriseapp)
+- [LinkedIn](https://www.linkedin.com/company/cliprise-app/)
+- [X](https://x.com/Clipriseapp)
+- [Product Hunt](https://www.producthunt.com/products/cliprise)
 
-### Layer 1 — Generation Layer
-
-Handles model-specific tasks:
-
-* text-to-video
-* text-to-image
-* image-to-video
-* upscaling
-* motion interpolation
-
-### Layer 2 — Control Layer
-
-Manages stability:
-
-* seed discipline
-* aspect ratio normalization
-* motion consistency constraints
-* tier routing logic
-
-Deterministic workflow discipline reduces variance under scale.
-
-Reference implementation principles:
-[https://www.cliprise.app/learn/guides/best-practices/seeds-consistency](https://www.cliprise.app/learn/guides/best-practices/seeds-consistency)
-
-### Layer 3 — Economic Layer
-
-Tracks:
-
-regeneration multiplier =
-attempt_count × cost_per_generation
-
-Cost control is architectural, not subscription-based.
-
-Structural comparison:
-[https://www.cliprise.app/learn/comparisons/platforms/single-vs-multi-model-platforms-complete-guide](https://www.cliprise.app/learn/comparisons/platforms/single-vs-multi-model-platforms-complete-guide)
-
-## System Architecture Overview
-
-Below is a simplified cross-tier routing model used for multi-model AI generation systems:
-
-                ┌────────────────────────┐
-                │   Content Classification│
-                │ (campaign, draft, social)│
-                └───────────┬────────────┘
-                            │
-                            ▼
-                ┌────────────────────────┐
-                │   Routing Engine       │
-                │ (tier assignment logic)│
-                └───────────┬────────────┘
-                            │
-     ┌───────────────┬───────────────┬───────────────┬───────────────┐
-     ▼               ▼               ▼               ▼
-┌─────────┐     ┌─────────┐     ┌─────────┐     ┌─────────┐
-│Draft Tier│     │Mid Tier │     │Speed Tier│    │Premium Tier│
-└─────────┘     └─────────┘     └─────────┘     └─────────┘
-     │               │               │               │
-     └──────┬────────┴────────┬──────┴────────┬──────┘
-            ▼                 ▼               ▼
-      Refinement Layer  →  Quality Control  →  Asset Export
-
-      This structure reduces regeneration volatility and distributes economic exposure across tiers instead of concentrating risk in a single provider.
-      
----
-
-## 3. Cross-Tier Routing Model
-
-Rather than selecting a single primary engine, routing logic assigns content classes to model tiers.
-
-Example classification:
-
-Draft Tier → rapid iteration
-Mid Tier → stable production
-Premium Tier → flagship assets
-Speed Tier → bulk throughput
-
-Pseudo-routing example:
-
-```
-if content_type == "campaign_flagship":
-    route_to("premium_tier")
-elif content_type == "ideation":
-    route_to("draft_tier")
-elif content_type == "short_social":
-    route_to("speed_tier")
-else:
-    route_to("mid_tier")
-```
-
-This reduces overuse of expensive generation tiers and stabilizes cost exposure.
-
----
-
-## 4. Image-to-Video Responsibility Isolation
-
-Text-to-video resolves composition and motion simultaneously.
-
-Isolating composition upstream via image generation improves output stability.
-
-Workflow pattern:
-
-1. Generate reference image
-2. Lock seed
-3. Validate framing
-4. Convert to video
-
-Production reference:
-[https://www.cliprise.app/learn/guides/getting-started/image-to-video-workflow-complete-cliprise-guide](https://www.cliprise.app/learn/guides/getting-started/image-to-video-workflow-complete-cliprise-guide)
-
----
-
-## 5. Regeneration Multiplier Model
-
-Real-world cost modeling must account for repeat attempts.
-
-True cost:
-
-total_cost =
-(generation_cost × attempts)
-
-* refinement_cost
-* iteration_delay_cost
-
-Optimization lever:
-reduce attempts per output.
-
-Not:
-reduce baseline cost alone.
-
-Advanced credit allocation principles:
-[https://www.cliprise.app/learn/guides/advanced/cost-optimization-maximize-credits-multi-model-platforms](https://www.cliprise.app/learn/guides/advanced/cost-optimization-maximize-credits-multi-model-platforms)
-
----
-
-## 6. Deterministic Workflow Stability
-
-Creative scale requires:
-
-* seed locking for campaign-critical assets
-* consistent parameter presets
-* defined prompt schemas
-* stable aspect ratios
-* versioned workflow templates
-
-Without deterministic constraints, output variance compounds under repetition.
-
-Engineering commentary:
-[https://cliprise.hashnode.dev](https://cliprise.hashnode.dev)
-
----
-
-## 7. Migration Resilience
-
-AI model quality compression is accelerating.
-
-Durable systems must:
-
-* tolerate model deprecation
-* absorb pricing shifts
-* allow routing swaps
-* maintain workflow continuity
-
-Infrastructure design > tool loyalty.
-
----
-
-## 8. Scope of This Repository
-
-This repository documents:
-
-* practical workflow experiments
-* routing structure patterns
-* model comparison observations
-* regeneration economics
-* architectural thinking behind multi-model systems
-
-It does not contain:
-
-* proprietary model weights
-* production API code
-* internal inference layers
-
----
-
-## Related Project
-
-These documented workflows are actively implemented inside Cliprise, a unified AI generation system designed to consolidate image and video engines under structured routing logic.
-
-Platform:
-[https://www.cliprise.app](https://www.cliprise.app)
+This organization hosts prompt libraries and resource hubs. It is educational material, not an official third-party model provider page.
